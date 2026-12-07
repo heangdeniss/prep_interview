@@ -29,3 +29,4 @@ Double-click `index.html` (or open it in any browser). No build step, server, or
    ```
 3. **Enable GitHub Pages:** Open your repository on GitHub → **Settings** → **Pages** → under **Build and deployment**, set **Source** to **Deploy from a branch**, select **`main`** and **`/ (root)`**, and click **Save**. Your live site will appear at `https://<your-username>.github.io/<your-repo>/` within a minute.
 # prep_interview
+# prep_interview
