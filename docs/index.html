@@ -12,7 +12,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <!-- Mobile Top Bar -->
@@ -372,8 +372,12 @@
           </label>
         </div>
         <label class="field">
-          <span class="field-label">GitHub Personal Access Token (<code>repo</code> scope)</span>
-          <input type="password" id="input-sync-token" class="text-input" placeholder="ghp_... (enter once per device)" autocomplete="off" required>
+          <span class="field-label">GitHub Personal Access Token (<code>repo</code> or <code>Contents: Read &amp; write</code>)</span>
+          <div class="token-row">
+            <input type="password" id="input-sync-token" class="text-input" placeholder="ghp_... or github_pat_..." autocomplete="off" spellcheck="false" required>
+            <button type="button" class="btn-subtle" id="btn-token-paste">Paste</button>
+            <button type="button" class="btn-subtle" id="btn-token-toggle">Show</button>
+          </div>
         </label>
         <p class="editor-hint">Note: If your GitHub repo is public, notes saved to <code>data.json</code> are publicly readable (your token is never uploaded).</p>
       </div>
@@ -391,6 +395,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -637,10 +637,22 @@
   function githubHeaders(withJson) {
     var h = {
       Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
       Authorization: 'Bearer ' + syncCfg.token
     };
     if (withJson) h['Content-Type'] = 'application/json';
     return h;
+  }
+
+  function readGithubError(resp) {
+    return resp.json()
+      .then(function (d) {
+        var msg = d && d.message ? d.message : '';
+        return 'HTTP ' + resp.status + (msg ? ': ' + msg : '');
+      })
+      .catch(function () {
+        return 'HTTP ' + resp.status;
+      });
   }
 
   function adoptRemoteState(remoteData) {
@@ -689,7 +701,9 @@
           syncRuntime.sha = null;
           return pushToCloud(false);
         }
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        if (!resp.ok) {
+          return readGithubError(resp).then(function (msg) { throw new Error(msg); });
+        }
         return resp.json().then(function (fileObj) {
           syncRuntime.sha = fileObj.sha || null;
           var parsed = JSON.parse(base64ToUtf8(fileObj.content || ''));
@@ -776,7 +790,9 @@
           syncRuntime.inFlight = false;
           return pushToCloud(true);
         }
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        if (!resp.ok) {
+          return readGithubError(resp).then(function (msg) { throw new Error(msg); });
+        }
         return resp.json().then(function (res) {
           if (res && res.content && res.content.sha) syncRuntime.sha = res.content.sha;
           setSyncBadge('synced', 'Cloud Sync: Synced');
@@ -890,6 +906,8 @@
     inputSyncBranch: document.getElementById('input-sync-branch'),
     inputSyncPath: document.getElementById('input-sync-path'),
     inputSyncToken: document.getElementById('input-sync-token'),
+    btnTokenPaste: document.getElementById('btn-token-paste'),
+    btnTokenToggle: document.getElementById('btn-token-toggle'),
     btnSyncDisconnect: document.getElementById('btn-sync-disconnect'),
     btnSyncNow: document.getElementById('btn-sync-now'),
     btnExport: document.getElementById('btn-export'),
@@ -1776,6 +1794,8 @@
     els.inputSyncBranch.value = syncCfg.branch || DEFAULT_SYNC.branch;
     els.inputSyncPath.value = syncCfg.path || DEFAULT_SYNC.path;
     els.inputSyncToken.value = syncCfg.token || '';
+    els.inputSyncToken.type = 'password';
+    els.btnTokenToggle.textContent = 'Show';
     var connected = isCloudConfigured();
     els.btnSyncDisconnect.hidden = !connected;
     els.btnSyncNow.hidden = !connected;
@@ -1935,6 +1955,33 @@
     els.btnSync.addEventListener('click', openSyncModal);
     els.formSync.addEventListener('submit', handleSyncFormSubmit);
     els.btnSyncDisconnect.addEventListener('click', handleSyncDisconnect);
+    els.btnTokenToggle.addEventListener('click', function () {
+      var show = els.inputSyncToken.type === 'password';
+      els.inputSyncToken.type = show ? 'text' : 'password';
+      els.btnTokenToggle.textContent = show ? 'Hide' : 'Show';
+    });
+    els.btnTokenPaste.addEventListener('click', function () {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        els.inputSyncToken.focus();
+        els.inputSyncToken.select();
+        showToast('Press Ctrl+V (or Cmd+V) to paste your token.');
+        return;
+      }
+      navigator.clipboard.readText()
+        .then(function (text) {
+          if (!text || !text.trim()) {
+            showToast('Clipboard is empty.', true);
+            return;
+          }
+          els.inputSyncToken.value = text.trim();
+          showToast('Pasted token from clipboard.');
+        })
+        .catch(function () {
+          els.inputSyncToken.focus();
+          els.inputSyncToken.select();
+          showToast('Browser blocked clipboard access — press Ctrl+V to paste.');
+        });
+    });
     els.btnSyncNow.addEventListener('click', function () {
       els.dialogSync.close();
       pullFromCloud(true);
