@@ -3,9 +3,18 @@
   'use strict';
 
   var STORAGE_KEY = 'prepdeck_data_v1';
+  var SYNC_KEY = 'prepdeck_gh_sync_v1';
+  var IDB_NAME = 'PrepDeckDB';
+  var IDB_STORE = 'kv';
   var THEME_KEY = 'prepdeck_theme';
   var TP_FONT_KEY = 'prepdeck_tp_font';
   var DEFAULT_WPM = 130;
+  var DEFAULT_SYNC = {
+    repo: 'heangdeniss/prep_interview',
+    branch: 'main',
+    path: 'docs/data.json',
+    token: ''
+  };
 
   var PREP_SECTIONS = [
     {
@@ -83,6 +92,7 @@
 
     return {
       version: 1,
+      updatedAt: 0,
       activeCompanyId: companyId,
       companies: [
         {
@@ -426,14 +436,33 @@
       ? parsed.activeCompanyId
       : companies[0].id;
 
+    var updatedAt = typeof parsed.updatedAt === 'number' && isFinite(parsed.updatedAt) && parsed.updatedAt >= 0
+      ? parsed.updatedAt
+      : (parsed.exportedAt && !isNaN(Date.parse(parsed.exportedAt)) ? Date.parse(parsed.exportedAt) : 0);
+
     return {
       ok: true,
       data: {
         version: 1,
+        updatedAt: updatedAt,
         activeCompanyId: activeId,
         companies: companies
       }
     };
+  }
+
+  function utf8ToBase64(str) {
+    var bytes = new TextEncoder().encode(String(str));
+    var binary = '';
+    for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary);
+  }
+
+  function base64ToUtf8(b64) {
+    var binary = atob(String(b64).replace(/\s+/g, ''));
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
   }
 
   function syncPrepFlashcards(company) {
@@ -497,11 +526,274 @@
       toggleMarkdownCheckbox: toggleMarkdownCheckbox,
       searchCompany: searchCompany,
       validateImportedData: validateImportedData,
-      syncPrepFlashcards: syncPrepFlashcards
+      syncPrepFlashcards: syncPrepFlashcards,
+      utf8ToBase64: utf8ToBase64,
+      base64ToUtf8: base64ToUtf8
     };
   }
 
   if (typeof document === 'undefined') return;
+
+  /* ========================================================================
+     Frontend Database (IndexedDB + localStorage) & GitHub Cross-Device Sync
+     ======================================================================== */
+
+  var idbPromise = null;
+
+  function openLocalDb() {
+    if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+    if (idbPromise) return idbPromise;
+    idbPromise = new Promise(function (resolve) {
+      try {
+        var req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { resolve(null); };
+      } catch (e) {
+        resolve(null);
+      }
+    });
+    return idbPromise;
+  }
+
+  function idbWriteState(data) {
+    openLocalDb().then(function (db) {
+      if (!db) return;
+      try {
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(data, STORAGE_KEY);
+      } catch (e) {}
+    });
+  }
+
+  function idbReadState() {
+    return openLocalDb().then(function (db) {
+      if (!db) return null;
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction(IDB_STORE, 'readonly');
+          var req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+          req.onsuccess = function () { resolve(req.result || null); };
+          req.onerror = function () { resolve(null); };
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    });
+  }
+
+  function loadSyncConfig() {
+    try {
+      var raw = localStorage.getItem(SYNC_KEY);
+      if (raw) {
+        var cfg = JSON.parse(raw);
+        if (cfg && typeof cfg === 'object') {
+          return {
+            repo: String(cfg.repo || DEFAULT_SYNC.repo).trim(),
+            branch: String(cfg.branch || DEFAULT_SYNC.branch).trim(),
+            path: String(cfg.path || DEFAULT_SYNC.path).trim(),
+            token: String(cfg.token || '').trim()
+          };
+        }
+      }
+    } catch (e) {}
+    return Object.assign({}, DEFAULT_SYNC);
+  }
+
+  function saveSyncConfig(cfg) {
+    syncCfg = cfg;
+    try {
+      localStorage.setItem(SYNC_KEY, JSON.stringify(cfg));
+    } catch (e) {}
+  }
+
+  var syncCfg = loadSyncConfig();
+  var syncRuntime = {
+    sha: null,
+    debounceTimer: null,
+    inFlight: false,
+    pendingPush: false,
+    lastPullAt: 0
+  };
+
+  function isCloudConfigured() {
+    return Boolean(syncCfg.token && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(syncCfg.repo) && syncCfg.path);
+  }
+
+  function setSyncBadge(mode, text) {
+    if (!els || !els.syncDot || !els.syncLabel) return;
+    els.syncDot.className = 'sync-dot' + (mode ? ' is-' + mode : '');
+    els.syncLabel.textContent = text;
+  }
+
+  function githubContentUrl() {
+    var cleanPath = syncCfg.path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
+    return 'https://api.github.com/repos/' + syncCfg.repo + '/contents/' + cleanPath;
+  }
+
+  function githubHeaders(withJson) {
+    var h = {
+      Accept: 'application/vnd.github+json',
+      Authorization: 'Bearer ' + syncCfg.token
+    };
+    if (withJson) h['Content-Type'] = 'application/json';
+    return h;
+  }
+
+  function adoptRemoteState(remoteData) {
+    state = remoteData;
+    ui.introEditing = false;
+    ui.editingSections = Object.create(null);
+    ui.flipIndex = 0;
+    ui.isFlipped = false;
+    saveState(state, { skipCloud: true, preserveTimestamp: true });
+    renderAll();
+  }
+
+  function pullFromCloud(manual) {
+    syncRuntime.lastPullAt = Date.now();
+
+    if (!isCloudConfigured()) {
+      // Read-only auto-pull from ./data.json when hosted over HTTP(S) (e.g. GitHub Pages)
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        fetch('./data.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (json) {
+            if (!json) return;
+            var res = validateImportedData(json);
+            if (res.ok && res.data.updatedAt > (state.updatedAt || 0)) {
+              adoptRemoteState(res.data);
+              showToast('Loaded latest notes from data.json.');
+            }
+          })
+          .catch(function () {});
+      }
+      setSyncBadge('', 'Cloud Sync: Local DB');
+      return Promise.resolve();
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setSyncBadge('', 'Cloud Sync: Offline');
+      return Promise.resolve();
+    }
+
+    setSyncBadge('syncing', 'Cloud Sync: Syncing…');
+    var url = githubContentUrl() + '?ref=' + encodeURIComponent(syncCfg.branch);
+
+    return fetch(url, { headers: githubHeaders(false), cache: 'no-store' })
+      .then(function (resp) {
+        if (resp.status === 404) {
+          syncRuntime.sha = null;
+          return pushToCloud(false);
+        }
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json().then(function (fileObj) {
+          syncRuntime.sha = fileObj.sha || null;
+          var parsed = JSON.parse(base64ToUtf8(fileObj.content || ''));
+          var res = validateImportedData(parsed);
+          if (!res.ok) throw new Error(res.error);
+
+          var remoteTs = res.data.updatedAt || 0;
+          var localTs = state.updatedAt || 0;
+
+          if (remoteTs > localTs) {
+            adoptRemoteState(res.data);
+            setSyncBadge('synced', 'Cloud Sync: Synced');
+            if (manual) showToast('Pulled latest notes from GitHub.');
+          } else if (localTs > remoteTs && localTs > 0) {
+            return pushToCloud(false).then(function () {
+              if (manual) showToast('Pushed local notes to GitHub.');
+            });
+          } else {
+            setSyncBadge('synced', 'Cloud Sync: Synced');
+            if (manual) showToast('Already up to date.');
+          }
+        });
+      })
+      .catch(function (err) {
+        setSyncBadge('error', 'Cloud Sync: Error');
+        if (manual) showToast('Sync failed (' + err.message + '). Check repo & token.', true);
+      });
+  }
+
+  function scheduleCloudPush() {
+    if (!isCloudConfigured()) return;
+    setSyncBadge('syncing', 'Cloud Sync: Saving…');
+    clearTimeout(syncRuntime.debounceTimer);
+    syncRuntime.debounceTimer = setTimeout(function () {
+      pushToCloud(false);
+    }, 1400);
+  }
+
+  function fetchRemoteSha() {
+    var url = githubContentUrl() + '?ref=' + encodeURIComponent(syncCfg.branch);
+    return fetch(url, { headers: githubHeaders(false), cache: 'no-store' })
+      .then(function (resp) {
+        if (resp.status === 404) return null;
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json().then(function (d) { return d.sha || null; });
+      });
+  }
+
+  function pushToCloud(retried) {
+    if (!isCloudConfigured()) return Promise.resolve();
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setSyncBadge('', 'Cloud Sync: Offline');
+      return Promise.resolve();
+    }
+    if (syncRuntime.inFlight) {
+      syncRuntime.pendingPush = true;
+      return Promise.resolve();
+    }
+
+    syncRuntime.inFlight = true;
+    setSyncBadge('syncing', 'Cloud Sync: Saving…');
+
+    var ensureSha = syncRuntime.sha ? Promise.resolve(syncRuntime.sha) : fetchRemoteSha();
+
+    return ensureSha
+      .then(function (sha) {
+        syncRuntime.sha = sha;
+        var payload = {
+          message: 'Sync PrepDeck notes',
+          content: utf8ToBase64(JSON.stringify(state, null, 2) + '\n'),
+          branch: syncCfg.branch
+        };
+        if (sha) payload.sha = sha;
+
+        return fetch(githubContentUrl(), {
+          method: 'PUT',
+          headers: githubHeaders(true),
+          body: JSON.stringify(payload)
+        });
+      })
+      .then(function (resp) {
+        if (resp.status === 409 && !retried) {
+          syncRuntime.sha = null;
+          syncRuntime.inFlight = false;
+          return pushToCloud(true);
+        }
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json().then(function (res) {
+          if (res && res.content && res.content.sha) syncRuntime.sha = res.content.sha;
+          setSyncBadge('synced', 'Cloud Sync: Synced');
+        });
+      })
+      .catch(function (err) {
+        setSyncBadge('error', 'Cloud Sync: Error');
+        showToast('Cloud save failed (' + err.message + '). Saved locally.', true);
+      })
+      .finally(function () {
+        syncRuntime.inFlight = false;
+        if (syncRuntime.pendingPush) {
+          syncRuntime.pendingPush = false;
+          pushToCloud(false);
+        }
+      });
+  }
 
   /* ========================================================================
      Browser Application State & Storage
@@ -544,18 +836,22 @@
         if (result.ok) return result.data;
       }
     } catch (e) {}
-    var seeded = createDefaultState();
-    saveState(seeded);
-    return seeded;
+    return createDefaultState();
   }
 
-  function saveState(nextState) {
+  function saveState(nextState, opts) {
     var target = nextState || state;
+    var options = opts || {};
+    if (!options.preserveTimestamp) {
+      target.updatedAt = Date.now();
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(target));
     } catch (e) {
-      showToast('Storage unavailable — edits kept in memory only.', true);
+      if (els && els.toast) showToast('Storage unavailable — edits kept in memory only.', true);
     }
+    idbWriteState(target);
+    if (!options.skipCloud) scheduleCloudPush();
   }
 
   function getActiveCompany() {
@@ -585,6 +881,17 @@
     btnTheme: document.getElementById('btn-theme'),
     btnThemeMobile: document.getElementById('btn-theme-mobile'),
     themeLabel: document.getElementById('theme-label'),
+    btnSync: document.getElementById('btn-sync'),
+    syncDot: document.getElementById('sync-dot'),
+    syncLabel: document.getElementById('sync-label'),
+    dialogSync: document.getElementById('dialog-sync'),
+    formSync: document.getElementById('form-sync'),
+    inputSyncRepo: document.getElementById('input-sync-repo'),
+    inputSyncBranch: document.getElementById('input-sync-branch'),
+    inputSyncPath: document.getElementById('input-sync-path'),
+    inputSyncToken: document.getElementById('input-sync-token'),
+    btnSyncDisconnect: document.getElementById('btn-sync-disconnect'),
+    btnSyncNow: document.getElementById('btn-sync-now'),
     btnExport: document.getElementById('btn-export'),
     btnImport: document.getElementById('btn-import'),
     fileImport: document.getElementById('file-import'),
@@ -1463,10 +1770,60 @@
     renderDrillPanel(getActiveCompany());
   }
 
-  /* Export / Import / Reset */
+  /* Export / Import / Reset / Cloud Sync Modal */
+  function openSyncModal() {
+    els.inputSyncRepo.value = syncCfg.repo || DEFAULT_SYNC.repo;
+    els.inputSyncBranch.value = syncCfg.branch || DEFAULT_SYNC.branch;
+    els.inputSyncPath.value = syncCfg.path || DEFAULT_SYNC.path;
+    els.inputSyncToken.value = syncCfg.token || '';
+    var connected = isCloudConfigured();
+    els.btnSyncDisconnect.hidden = !connected;
+    els.btnSyncNow.hidden = !connected;
+    els.dialogSync.showModal();
+    if (!connected) els.inputSyncToken.focus();
+  }
+
+  function handleSyncFormSubmit(e) {
+    e.preventDefault();
+    var repo = els.inputSyncRepo.value.trim();
+    var branch = els.inputSyncBranch.value.trim() || 'main';
+    var path = els.inputSyncPath.value.trim() || 'docs/data.json';
+    var token = els.inputSyncToken.value.trim();
+
+    if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
+      showToast('Repository must be in owner/repo format.', true);
+      return;
+    }
+    if (!token) {
+      showToast('Please enter a GitHub Personal Access Token.', true);
+      return;
+    }
+
+    syncRuntime.sha = null;
+    saveSyncConfig({ repo: repo, branch: branch, path: path, token: token });
+    els.dialogSync.close();
+    closeMobileSidebar();
+    pullFromCloud(true);
+  }
+
+  function handleSyncDisconnect() {
+    clearTimeout(syncRuntime.debounceTimer);
+    syncRuntime.sha = null;
+    saveSyncConfig({
+      repo: syncCfg.repo || DEFAULT_SYNC.repo,
+      branch: syncCfg.branch || DEFAULT_SYNC.branch,
+      path: syncCfg.path || DEFAULT_SYNC.path,
+      token: ''
+    });
+    setSyncBadge('', 'Cloud Sync: Local DB');
+    els.dialogSync.close();
+    showToast('Disconnected cloud sync (local DB kept).');
+  }
+
   function handleExportJson() {
     var payload = {
       version: 1,
+      updatedAt: state.updatedAt || Date.now(),
       exportedAt: new Date().toISOString(),
       activeCompanyId: state.activeCompanyId,
       companies: state.companies
@@ -1573,6 +1930,15 @@
     els.btnEditCompany.addEventListener('click', function () { openCompanyModal('edit'); });
     els.btnDeleteCompany.addEventListener('click', handleDeleteCompany);
     els.formCompany.addEventListener('submit', handleCompanyFormSubmit);
+
+    // Cloud Sync
+    els.btnSync.addEventListener('click', openSyncModal);
+    els.formSync.addEventListener('submit', handleSyncFormSubmit);
+    els.btnSyncDisconnect.addEventListener('click', handleSyncDisconnect);
+    els.btnSyncNow.addEventListener('click', function () {
+      els.dialogSync.close();
+      pullFromCloud(true);
+    });
 
     // Export / Import / Reset
     els.btnExport.addEventListener('click', handleExportJson);
@@ -1723,7 +2089,7 @@
       });
     });
 
-    [els.dialogCompany, els.dialogCard].forEach(function (dlg) {
+    [els.dialogCompany, els.dialogCard, els.dialogSync].forEach(function (dlg) {
       dlg.addEventListener('click', function (e) {
         if (e.target === dlg) dlg.close();
       });
@@ -1739,7 +2105,7 @@
         return;
       }
 
-      if (els.dialogCompany.open || els.dialogCard.open) return;
+      if (els.dialogCompany.open || els.dialogCard.open || els.dialogSync.open) return;
 
       var tag = document.activeElement && document.activeElement.tagName;
       var inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
@@ -1770,10 +2136,34 @@
         }
       }
     });
+    // Auto-pull when returning to tab or coming back online
+    window.addEventListener('online', function () {
+      if (isCloudConfigured()) pullFromCloud(false);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && isCloudConfigured()) {
+        if (Date.now() - syncRuntime.lastPullAt > 5000) pullFromCloud(false);
+      }
+    });
   }
 
   /* Init */
   bindEvents();
   renderStopwatch();
   renderAll();
+  setSyncBadge('', isCloudConfigured() ? 'Cloud Sync: Syncing…' : 'Cloud Sync: Local DB');
+
+  // Rehydrate from IndexedDB if newer than localStorage, then sync with GitHub / data.json
+  idbReadState().then(function (idbData) {
+    var idbValid = idbData ? validateImportedData(idbData) : null;
+    if (idbValid && idbValid.ok && idbValid.data.updatedAt > (state.updatedAt || 0)) {
+      state = idbValid.data;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderAll();
+    } else {
+      idbWriteState(state);
+    }
+    pullFromCloud(false);
+  });
 })();

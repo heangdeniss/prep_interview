@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>PrepDeck — Interview Prep Workspace</title>
   <script>
     (function () {
@@ -72,6 +72,11 @@
 
       <!-- Data & Theme Controls -->
       <div class="sidebar-footer">
+        <button type="button" class="sidebar-action" id="btn-sync" title="Sync notes across laptop and mobile via GitHub">
+          <span class="sync-dot" id="sync-dot" aria-hidden="true"></span>
+          <span id="sync-label">Cloud Sync: Local DB</span>
+        </button>
+
         <button type="button" class="sidebar-action" id="btn-theme">
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -337,6 +342,48 @@
       <div class="modal-foot">
         <button type="button" class="btn-subtle" data-close-dialog>Cancel</button>
         <button type="submit" class="btn-primary" id="btn-card-save">Save Card</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Cloud Sync (GitHub Frontend Database) Modal -->
+  <dialog class="modal" id="dialog-sync" aria-labelledby="dialog-sync-title">
+    <form class="modal-form" id="form-sync" method="dialog">
+      <div class="modal-head">
+        <h2 id="dialog-sync-title">Cloud Sync (Laptop &harr; Mobile)</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="sync-help">
+          Saves edits to <code>docs/data.json</code> in your GitHub repo so changes sync automatically between devices. Your token is stored only in this browser.
+        </p>
+        <label class="field">
+          <span class="field-label">GitHub Repository (owner/repo)</span>
+          <input type="text" id="input-sync-repo" class="text-input" placeholder="heangdeniss/prep_interview" required>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Branch</span>
+            <input type="text" id="input-sync-branch" class="text-input" placeholder="main" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Data File</span>
+            <input type="text" id="input-sync-path" class="text-input" placeholder="docs/data.json" required>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">GitHub Personal Access Token (<code>repo</code> scope)</span>
+          <input type="password" id="input-sync-token" class="text-input" placeholder="ghp_... (enter once per device)" autocomplete="off" required>
+        </label>
+        <p class="editor-hint">Note: If your GitHub repo is public, notes saved to <code>data.json</code> are publicly readable (your token is never uploaded).</p>
+      </div>
+      <div class="modal-foot sync-foot">
+        <button type="button" class="btn-subtle btn-danger-hover" id="btn-sync-disconnect" hidden>Disconnect</button>
+        <div class="sync-foot-right">
+          <button type="button" class="btn-subtle" id="btn-sync-now" hidden>Sync Now</button>
+          <button type="button" class="btn-subtle" data-close-dialog>Cancel</button>
+          <button type="submit" class="btn-primary">Save &amp; Sync</button>
+        </div>
       </div>
     </form>
   </dialog>

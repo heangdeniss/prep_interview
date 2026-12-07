@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "updatedAt": 0,
+  "activeCompanyId": "cmb_data_analyst",
+  "companies": [
+    {
+      "id": "cmb_data_analyst",
+      "company": "Chip Mong Bank",
+      "role": "Data Analyst (Young Banker Program)",
+      "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+      "sections": {
+        "roleOverview": "- Extract data from the bank's core systems, build reports and dashboards, and ensure high data quality (no duplicates or missing values).\n- Turn transaction and customer records into actionable insights that help business teams make faster, data-driven decisions.",
+        "domainContext": "- Digital banking and payment transactions: KHQR scans, mobile app transfers, bill payments, mobile top-ups, card swipes, and ATM withdrawals—along with timestamps, transaction amounts, and customer behavior metrics.",
+        "whyCompany": "- One of Cambodia’s fastest-growing digital banks, offering huge potential to apply analytics to improve customer-facing financial services.\n- Starting through the **Young Banker Program** provides structured mentorship and hands-on experience to build a strong long-term career.",
+        "customNotes": "### Technical Topics to Review\n- [ ] SQL deduplication (`ROW_NUMBER`, `GROUP BY`, `HAVING COUNT(*) > 1`) and `NULL` handling\n- [ ] Power BI & Power Query: clean data models, DAX KPIs, and executive dashboards\n- [ ] Python (`pandas`): cleaning survey & transaction records and feature engineering\n\n### Questions to Ask the Interviewer\n- What digital banking metrics (such as KHQR adoption or app activity) matter most to the team right now?\n- How is mentorship structured during the Young Banker Program?"
+      },
+      "checklist": [
+        {
+          "id": "chk_1",
+          "text": "Practice self-introduction aloud (~130 WPM)",
+          "done": false
+        },
+        {
+          "id": "chk_2",
+          "text": "Review core Data Analyst responsibilities & data quality checks",
+          "done": false
+        },
+        {
+          "id": "chk_3",
+          "text": "Recall KHQR, mobile transfer, bill pay & ATM data fields",
+          "done": false
+        },
+        {
+          "id": "chk_4",
+          "text": "Complete one full Q&A flashcard drill",
+          "done": false
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "fc_intro",
+          "sourceKey": "intro",
+          "question": "Tell me about yourself.",
+          "answer": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+          "mastered": false
+        },
+        {
+          "id": "fc_role",
+          "sourceKey": "roleOverview",
+          "question": "What are the core responsibilities of a Data Analyst at Chip Mong Bank?",
+          "answer": "- Extract data from the bank's core systems, build reports and dashboards, and ensure high data quality (no duplicates or missing values).\n- Turn transaction and customer records into actionable insights that help business teams make faster, data-driven decisions.",
+          "mastered": false
+        },
+        {
+          "id": "fc_domain",
+          "sourceKey": "domainContext",
+          "question": "What banking data and digital transactions does the system track?",
+          "answer": "- Digital banking and payment transactions: KHQR scans, mobile app transfers, bill payments, mobile top-ups, card swipes, and ATM withdrawals—along with timestamps, transaction amounts, and customer behavior metrics.",
+          "mastered": false
+        },
+        {
+          "id": "fc_why",
+          "sourceKey": "whyCompany",
+          "question": "Why do you want to join Chip Mong Bank and the Young Banker Program?",
+          "answer": "- One of Cambodia’s fastest-growing digital banks, offering huge potential to apply analytics to improve customer-facing financial services.\n- Starting through the **Young Banker Program** provides structured mentorship and hands-on experience to build a strong long-term career.",
+          "mastered": false
+        },
+        {
+          "id": "fc_quality",
+          "sourceKey": null,
+          "question": "How would you ensure high data quality on banking transaction tables?",
+          "answer": "- Check primary/transaction IDs for duplicates (`GROUP BY` / `ROW_NUMBER`).\n- Audit `NULL` or malformed timestamps, amounts, and account references.\n- Validate outliers (negative amounts, future timestamps) and reconcile totals against core banking reports before building dashboards.",
+          "mastered": false
+        }
+      ]
+    }
+  ]
+}
