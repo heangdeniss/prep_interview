@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": 0,
-  "activeCompanyId": "cmb_data_analyst",
+  "updatedAt": 1796659417048,
+  "activeCompanyId": "co_n1y8y8emml4",
   "companies": [
     {
       "id": "cmb_data_analyst",
@@ -70,6 +70,124 @@
           "sourceKey": null,
           "question": "How would you ensure high data quality on banking transaction tables?",
           "answer": "- Check primary/transaction IDs for duplicates (`GROUP BY` / `ROW_NUMBER`).\n- Audit `NULL` or malformed timestamps, amounts, and account references.\n- Validate outliers (negative amounts, future timestamps) and reconcile totals against core banking reports before building dashboards.",
+          "mastered": false
+        }
+      ]
+    },
+    {
+      "id": "co_r2pu3ctyler",
+      "company": "Smart",
+      "role": "Junior Data Science",
+      "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Predictive Modeling , AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Smart because I want to apply my technical knowledge to real business problems, particularly in Machine Learning and AI. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+      "sections": {
+        "roleOverview": "- Add key responsibilities and deliverables for Junior Data Science.",
+        "domainContext": "- Summarize what Smart builds, its customers, and core data/systems.",
+        "whyCompany": "- Note what excites you about Smart and how this role fits your goals.",
+        "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
+      },
+      "checklist": [
+        {
+          "id": "chk_eng42mmyler",
+          "text": "Tailor self-introduction to Smart",
+          "done": false
+        },
+        {
+          "id": "chk_8r3cayqyler",
+          "text": "Research recent company news & products",
+          "done": false
+        },
+        {
+          "id": "chk_ef6ro4byler",
+          "text": "Review Q&A flashcards before the call",
+          "done": false
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "fc_rpi3c7myler",
+          "sourceKey": "intro",
+          "question": "Tell me about yourself.",
+          "answer": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+          "mastered": false
+        },
+        {
+          "id": "fc_6rmg2bfyler",
+          "sourceKey": "roleOverview",
+          "question": "What are the key responsibilities for Junior Data Science at Smart?",
+          "answer": "- Add key responsibilities and deliverables for Junior Data Science.",
+          "mastered": false
+        },
+        {
+          "id": "fc_q4hizshyler",
+          "sourceKey": "domainContext",
+          "question": "What does Smart build or track in this domain?",
+          "answer": "- Summarize what Smart builds, its customers, and core data/systems.",
+          "mastered": false
+        },
+        {
+          "id": "fc_avj4v34yler",
+          "sourceKey": "whyCompany",
+          "question": "Why do you want to join Smart?",
+          "answer": "- Note what excites you about Smart and how this role fits your goals.",
+          "mastered": false
+        }
+      ]
+    },
+    {
+      "id": "co_n1y8y8emml4",
+      "company": "Chipmong Retail",
+      "role": "Data and Research",
+      "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+      "sections": {
+        "roleOverview": "- Add key responsibilities and deliverables for Data and Research.",
+        "domainContext": "- Summarize what Chipmong Retail builds, its customers, and core data/systems.",
+        "whyCompany": "- Note what excites you about Chipmong Retail and how this role fits your goals.",
+        "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
+      },
+      "checklist": [
+        {
+          "id": "chk_qws5hcjmml4",
+          "text": "Tailor self-introduction to Chipmong Retail",
+          "done": false
+        },
+        {
+          "id": "chk_606z9efmml4",
+          "text": "Research recent company news & products",
+          "done": false
+        },
+        {
+          "id": "chk_9utgngcmml4",
+          "text": "Review Q&A flashcards before the call",
+          "done": false
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "fc_2k7g2f6mml4",
+          "sourceKey": "intro",
+          "question": "Tell me about yourself.",
+          "answer": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+          "mastered": false
+        },
+        {
+          "id": "fc_qwadinnmml4",
+          "sourceKey": "roleOverview",
+          "question": "What are the key responsibilities for Data and Research at Chipmong Retail?",
+          "answer": "- Add key responsibilities and deliverables for Data and Research.",
+          "mastered": false
+        },
+        {
+          "id": "fc_8uzo1dqmml4",
+          "sourceKey": "domainContext",
+          "question": "What does Chipmong Retail build or track in this domain?",
+          "answer": "- Summarize what Chipmong Retail builds, its customers, and core data/systems.",
+          "mastered": false
+        },
+        {
+          "id": "fc_a40a2yemml4",
+          "sourceKey": "whyCompany",
+          "question": "Why do you want to join Chipmong Retail?",
+          "answer": "- Note what excites you about Chipmong Retail and how this role fits your goals.",
           "mastered": false
         }
       ]
