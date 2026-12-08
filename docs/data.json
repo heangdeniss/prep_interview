@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": 1796705847918,
-  "activeCompanyId": "co_1lfhs2jrims",
+  "updatedAt": 1796705860403,
+  "activeCompanyId": "co_tw3coz0a2ib",
   "companies": [
     {
       "id": "cmb_data_analyst",
@@ -306,6 +306,65 @@
           "sourceKey": "whyCompany",
           "question": "Why do you want to join AMK bank?",
           "answer": "- Note what excites you about AMK bank and how this role fits your goals.",
+          "mastered": false
+        }
+      ]
+    },
+    {
+      "id": "co_tw3coz0a2ib",
+      "company": "PPCB Bank",
+      "role": "Digital Data Analyst",
+      "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+      "sections": {
+        "roleOverview": "- Add key responsibilities and deliverables for Digital Data Analyst.",
+        "domainContext": "- Summarize what PPCB Bank builds, its customers, and core data/systems.",
+        "whyCompany": "- Note what excites you about PPCB Bank and how this role fits your goals.",
+        "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
+      },
+      "checklist": [
+        {
+          "id": "chk_mtysvpsa2ib",
+          "text": "Tailor self-introduction to PPCB Bank",
+          "done": false
+        },
+        {
+          "id": "chk_d8uew46a2ib",
+          "text": "Research recent company news & products",
+          "done": false
+        },
+        {
+          "id": "chk_jx58qqua2ib",
+          "text": "Review Q&A flashcards before the call",
+          "done": false
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "fc_k81jweia2ib",
+          "sourceKey": "intro",
+          "question": "Tell me about yourself.",
+          "answer": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+          "mastered": false
+        },
+        {
+          "id": "fc_eivxwc9a2ib",
+          "sourceKey": "roleOverview",
+          "question": "What are the key responsibilities for Digital Data Analyst at PPCB Bank?",
+          "answer": "- Add key responsibilities and deliverables for Digital Data Analyst.",
+          "mastered": false
+        },
+        {
+          "id": "fc_c2zw733a2ib",
+          "sourceKey": "domainContext",
+          "question": "What does PPCB Bank build or track in this domain?",
+          "answer": "- Summarize what PPCB Bank builds, its customers, and core data/systems.",
+          "mastered": false
+        },
+        {
+          "id": "fc_kzo1an6a2ib",
+          "sourceKey": "whyCompany",
+          "question": "Why do you want to join PPCB Bank?",
+          "answer": "- Note what excites you about PPCB Bank and how this role fits your goals.",
           "mastered": false
         }
       ]
