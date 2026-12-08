@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796705860403,
+  "updatedAt": 1796705866497,
   "activeCompanyId": "co_tw3coz0a2ib",
   "companies": [
     {
@@ -316,7 +316,7 @@
       "role": "Digital Data Analyst",
       "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
       "sections": {
-        "roleOverview": "- Add key responsibilities and deliverables for Digital Data Analyst.",
+        "roleOverview": "The Officer, Digital Data Analysis and Engagement is responsible for collecting, analyzing, and interpreting digital data across web, mobile, and social platforms to drive user engagement and support data-informed decision-making. This role bridges technical data analytics with audience engagement strategies, turning user behavior insights into actionable recommendations that improve digital experiences, retention, and campaign performance.",
         "domainContext": "- Summarize what PPCB Bank builds, its customers, and core data/systems.",
         "whyCompany": "- Note what excites you about PPCB Bank and how this role fits your goals.",
         "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
