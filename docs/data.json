@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": 1796703659899,
-  "activeCompanyId": "cmb_data_analyst",
+  "updatedAt": 1796704198155,
+  "activeCompanyId": "co_yc27sq7afwr",
   "companies": [
     {
       "id": "cmb_data_analyst",
@@ -247,6 +247,65 @@
           "sourceKey": "whyCompany",
           "question": "Why do you want to join Chipmong Bank?",
           "answer": "- Note what excites you about Chipmong Bank and how this role fits your goals.",
+          "mastered": false
+        }
+      ]
+    },
+    {
+      "id": "co_yc27sq7afwr",
+      "company": "AMK bank",
+      "role": "Business Intelligence",
+      "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+      "sections": {
+        "roleOverview": "- Add key responsibilities and deliverables for Business Intelligence.",
+        "domainContext": "- Summarize what AMK bank builds, its customers, and core data/systems.",
+        "whyCompany": "- Note what excites you about AMK bank and how this role fits your goals.",
+        "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
+      },
+      "checklist": [
+        {
+          "id": "chk_zd59da8afwr",
+          "text": "Tailor self-introduction to AMK bank",
+          "done": false
+        },
+        {
+          "id": "chk_yo34socafwr",
+          "text": "Research recent company news & products",
+          "done": false
+        },
+        {
+          "id": "chk_ux78iuqafwr",
+          "text": "Review Q&A flashcards before the call",
+          "done": false
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "fc_b2lpebwafwr",
+          "sourceKey": "intro",
+          "question": "Tell me about yourself.",
+          "answer": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+          "mastered": false
+        },
+        {
+          "id": "fc_bktpvqfafwr",
+          "sourceKey": "roleOverview",
+          "question": "What are the key responsibilities for Business Intelligence at AMK bank?",
+          "answer": "- Add key responsibilities and deliverables for Business Intelligence.",
+          "mastered": false
+        },
+        {
+          "id": "fc_rankibnafwr",
+          "sourceKey": "domainContext",
+          "question": "What does AMK bank build or track in this domain?",
+          "answer": "- Summarize what AMK bank builds, its customers, and core data/systems.",
+          "mastered": false
+        },
+        {
+          "id": "fc_eyknsjbafwr",
+          "sourceKey": "whyCompany",
+          "question": "Why do you want to join AMK bank?",
+          "answer": "- Note what excites you about AMK bank and how this role fits your goals.",
           "mastered": false
         }
       ]
