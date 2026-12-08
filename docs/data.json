@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796723509423,
+  "updatedAt": 1796723513558,
   "activeCompanyId": "co_0dppf3bh35e",
   "companies": [
     {
@@ -432,7 +432,7 @@
       "id": "co_0dppf3bh35e",
       "company": "Chipmong Industry",
       "role": "Sale Control and Analysis",
-      "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects including Web scraping, Data analysis and predictive modeling. Through these experiences, I have built strong skills in Python, Power Bi, Excel, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
+      "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects including Web scraping, Data analysis and predictive modeling. Through these experiences, I have built strong skills in Python, Power Bi, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
       "sections": {
         "roleOverview": "-Sales Performance & Target Tracking.\n---Daily/Weekly/Monthly Sales Reporting\n-Pricing, Discount & Promotion Control.\n---Discount & Rebate\n---Promotion Effectiveness Review\n-Dashboarding & Data Automation.\n---Commercial Dashboards\n---Data cleaning",
         "domainContext": "concrete, roof tiles, pipes, and aggregates across major construction projects,",
