@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796703573913,
+  "updatedAt": 1796703596949,
   "activeCompanyId": "co_r2pu3ctyler",
   "companies": [
     {
@@ -81,7 +81,7 @@
       "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Predictive Modeling , AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Smart because I want to apply my technical knowledge to real business problems, particularly in Machine Learning and AI. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
       "sections": {
         "roleOverview": "The Junior Data Scientist is an entry-level role focused on collecting, analyzing, and interpreting data to help organizations make informed decisions. Responsibilities include cleaning and organizing datasets, developing basic models, generating reports, and visualizing data trends.\n\n-Extract and cleanse structured and unstructured data. \n-Develop end-to-end data pipeline. \n-Perform exploratory data analysis (EDA) and ad-hoc analysis. \n-Build data solutions based on business requirements. \n-Develop predictive models. \n-Improve and maintain existing solutions. \n-Document business processes and knowledge management. ",
-        "domainContext": "- Summarize what Smart builds, its customers, and core data/systems.",
+        "domainContext": "Smart Axiata is Cambodia's leading mobile telecommunications and ICT solutions provider, serving over 8 million subscribers. Operating as part of Malaysia's Axiata Group Berhad, the company has evolved from a traditional phone carrier into a broader digital connectivity and lifestyle ecosystem.",
         "whyCompany": "I want to join Smart Axiata because it offers one of the rarest opportunities in Cambodia to work with massive, real-time behavioral data that directly impacts over 8 million people. What excites me most about this specific role is the end-to-end scope. Rather than just doing isolated analysis, I get to build predictive models and recommendation engines, deploy them into production, and measure their real commercial impact through campaign feedback loops. On top of that, I’m drawn to Smart’s push toward digital transformation and values like 'Courage for Change'—I enjoy partnering with non-technical teams to turn messy data into simple, customer-focused solutions.",
         "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
       },
