@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796721917960,
+  "updatedAt": 1796721923674,
   "activeCompanyId": "co_0dppf3bh35e",
   "companies": [
     {
@@ -434,7 +434,7 @@
       "role": "Sale Control and Analysis",
       "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
       "sections": {
-        "roleOverview": "-Sales Performance & Target Tracking.\n---Daily/Weekly/Monthly Sales Reporting\n-Pricing, Discount & Promotion Control.\n---Discount & Rebate\n---Promotion Effectiveness Review\n-Dashboarding & Data Automation.\n---Commercial Dashboards\n---",
+        "roleOverview": "-Sales Performance & Target Tracking.\n---Daily/Weekly/Monthly Sales Reporting\n-Pricing, Discount & Promotion Control.\n---Discount & Rebate\n---Promotion Effectiveness Review\n-Dashboarding & Data Automation.\n---Commercial Dashboards\n---Data Cleaning & Validation",
         "domainContext": "- Summarize what Chipmong Industry builds, its customers, and core data/systems.",
         "whyCompany": "- Note what excites you about Chipmong Industry and how this role fits your goals.",
         "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
