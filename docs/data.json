@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796707128353,
+  "updatedAt": 1796707134502,
   "activeCompanyId": "co_wriqzrdzky2",
   "companies": [
     {
@@ -377,7 +377,7 @@
       "sections": {
         "roleOverview": "The Junior Data Scientist is an entry-level role focused on collecting, analyzing, and interpreting data to help organizations make informed decisions. Responsibilities include cleaning and organizing datasets, developing basic models, generating reports, and visualizing data trends.\n\n-Extract and cleanse structured and unstructured data.\n\n-Develop end-to-end data pipeline.\n\n-Perform exploratory data analysis (EDA) and ad-hoc analysis.\n\n-Build data solutions based on business requirements.\n\n-Develop predictive models.\n\n-Improve and maintain existing solutions.\n\n-Document business processes and knowledge management.\n",
         "domainContext": "- Summarize what Woori Bank builds, its customers, and core data/systems.",
-        "whyCompany": "I’ve spent a lot of time building my foundation in data science and problem-solving, and now I want to put those skills to work where they can drive real business growth. PPCBank is expanding fast in digital banking, so joining this team lets me help optimize user engagement while pushing myself to the next level in my career.",
+        "whyCompany": "I’ve spent a lot of time building my foundation in data science and problem-solving, and now I want to put those skills to work where they can drive real business growth. Woori is expanding fast in digital banking, so joining this team lets me help optimize user engagement while pushing myself to the next level in my career.",
         "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
       },
       "checklist": [
