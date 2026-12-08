@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796707169207,
+  "updatedAt": 1796707172604,
   "activeCompanyId": "co_wriqzrdzky2",
   "companies": [
     {
@@ -376,7 +376,7 @@
       "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
       "sections": {
         "roleOverview": "The Junior Data Scientist is an entry-level role focused on collecting, analyzing, and interpreting data to help organizations make informed decisions. Responsibilities include cleaning and organizing datasets, developing basic models, generating reports, and visualizing data trends.\n\n-Extract and cleanse structured and unstructured data.\n\n-Develop end-to-end data pipeline.\n\n-Perform exploratory data analysis (EDA) and ad-hoc analysis.\n\n-Build data solutions based on business requirements.\n\n-Develop predictive models.\n\n-Improve and maintain existing solutions.\n\n-Document business processes and knowledge management.\n",
-        "domainContext": "- Summarize what Woori Bank builds, its customers, and core data/systems.",
+        "domainContext": "Digital banking and payment transactions: KHQR scans, mobile app transfers, bill payments, mobile top-ups, card swipes, and ATM withdrawals—along with timestamps, transaction amounts, and customer behavior metrics.",
         "whyCompany": "I’ve spent a lot of time building my foundation in data science and problem-solving, and now I want to put those skills to work where they can drive real business growth. Woori bank is expanding fast in digital banking, so joining this team lets me help optimize user engagement while pushing myself to the next level in my career.",
         "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
       },
