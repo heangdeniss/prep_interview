@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796703008450,
+  "updatedAt": 1796703031114,
   "activeCompanyId": "co_r2pu3ctyler",
   "companies": [
     {
@@ -76,7 +76,7 @@
     },
     {
       "id": "co_r2pu3ctyler",
-      "company": "Smart",
+      "company": "Smart ( Dep CF-analytic )",
       "role": "Junior Data Science",
       "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Predictive Modeling , AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Smart because I want to apply my technical knowledge to real business problems, particularly in Machine Learning and AI. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
       "sections": {
