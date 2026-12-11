@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796974609184,
+  "updatedAt": 1796974687898,
   "activeCompanyId": "co_6al5ac87rj4",
   "companies": [
     {
@@ -554,7 +554,7 @@
       "sections": {
         "roleOverview": "Analyze sales and operational data, spot revenue/margin trends and anomalies, maintain reporting accuracy, and build dashboards for Sales, Finance, and Operations.",
         "domainContext": "fuel + emart24/car wash",
-        "whyCompany": "- Note what excites you about Bvm petroleum and how this role fits your goals.",
+        "whyCompany": "BVM is growing fast—not just in fuel, but with emart24 and new retail services—which creates a lot of real-world sales and margin data to work with. Coming from a data science background, I want to be in a head-office role where my analysis actually supports daily decisions across sales and operations, and BVM feels like the right place to do that.",
         "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
       },
       "checklist": [
