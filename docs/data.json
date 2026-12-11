@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796974505767,
+  "updatedAt": 1796974609184,
   "activeCompanyId": "co_6al5ac87rj4",
   "companies": [
     {
@@ -553,7 +553,7 @@
       "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nand I am a very psoitive person with full responsibity and I would like to apply my skill to help leadership and company to make decision and also help me boost my career in this position",
       "sections": {
         "roleOverview": "Analyze sales and operational data, spot revenue/margin trends and anomalies, maintain reporting accuracy, and build dashboards for Sales, Finance, and Operations.",
-        "domainContext": "- Summarize what Bvm petroleum builds, its customers, and cor",
+        "domainContext": "fuel + emart24/car wash",
         "whyCompany": "- Note what excites you about Bvm petroleum and how this role fits your goals.",
         "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
       },
