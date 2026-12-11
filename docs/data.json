@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": 1796910948353,
-  "activeCompanyId": "co_0dppf3bh35e",
+  "updatedAt": 1796965362723,
+  "activeCompanyId": "co_iroq2kns3s3",
   "companies": [
     {
       "id": "cmb_data_analyst",
@@ -483,6 +483,65 @@
           "sourceKey": "whyCompany",
           "question": "Why do you want to join Chipmong Industry?",
           "answer": "- Note what excites you about Chipmong Industry and how this role fits your goals.",
+          "mastered": false
+        }
+      ]
+    },
+    {
+      "id": "co_iroq2kns3s3",
+      "company": "Chipmong Retail",
+      "role": "YOung Talent Data Analyst",
+      "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nand I am a very psoitive person with full responsibity and I would like to apply my skill to help leadership and company to make decision and also help me boost my career in this position",
+      "sections": {
+        "roleOverview": "- Add key responsibilities and deliverables for YOung Talent Data Analyst.",
+        "domainContext": "- Summarize what Chipmong Retail builds, its customers, and core data/systems.",
+        "whyCompany": "- Note what excites you about Chipmong Retail and how this role fits your goals.",
+        "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
+      },
+      "checklist": [
+        {
+          "id": "chk_scbz7lws3s3",
+          "text": "Tailor self-introduction to Chipmong Retail",
+          "done": false
+        },
+        {
+          "id": "chk_9e2jb7es3s3",
+          "text": "Research recent company news & products",
+          "done": false
+        },
+        {
+          "id": "chk_559gnahs3s3",
+          "text": "Review Q&A flashcards before the call",
+          "done": false
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "fc_z3h5dgas3s3",
+          "sourceKey": "intro",
+          "question": "Tell me about yourself.",
+          "answer": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nand I am a very psoitive person with full responsibity and I would like to apply my skill to help leadership and company to make decision and also help me boost my career in this position",
+          "mastered": false
+        },
+        {
+          "id": "fc_so9ti43s3s3",
+          "sourceKey": "roleOverview",
+          "question": "What are the key responsibilities for YOung Talent Data Analyst at Chipmong Retail?",
+          "answer": "- Add key responsibilities and deliverables for YOung Talent Data Analyst.",
+          "mastered": false
+        },
+        {
+          "id": "fc_a4mss4ws3s3",
+          "sourceKey": "domainContext",
+          "question": "What does Chipmong Retail build or track in this domain?",
+          "answer": "- Summarize what Chipmong Retail builds, its customers, and core data/systems.",
+          "mastered": false
+        },
+        {
+          "id": "fc_jkdjqays3s3",
+          "sourceKey": "whyCompany",
+          "question": "Why do you want to join Chipmong Retail?",
+          "answer": "- Note what excites you about Chipmong Retail and how this role fits your goals.",
           "mastered": false
         }
       ]
