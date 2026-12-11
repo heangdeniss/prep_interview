@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796965435647,
+  "updatedAt": 1796965440203,
   "activeCompanyId": "co_iroq2kns3s3",
   "companies": [
     {
@@ -494,7 +494,7 @@
       "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nand I am a very psoitive person with full responsibity and I would like to apply my skill to help leadership and company to make decision and also help me boost my career in this position",
       "sections": {
         "roleOverview": "Assist with data accuracy checks and data entry.\n\nPrepare sales and performance reports.\n\nAnalyze sales and inventory data to identify trends and discrepancies.\n\nSupport data reporting and process improvement.\n\nMonitor system issues and support daily operations.",
-        "domainContext": "-Inventory Control & Stock Accuracy\n-Sales Performance & Trends\n\n-Data Cleaning and Reliability & POS Reliability: Retail generates massive amounts of Point-of-Sale (POS) and ERP data every day. Companies need reliable people to verify that product codes (SKUs), pricing, and daily sales logs are accurate, and to spot system/POS glitches quickly so checkout and store operations aren't disrupted.\n\nReporting & Process Efficiency: Turning raw store numbers into clean, readable dashboards or reports for store managers and executives so they can make faster decisions on restocking, staffing, and merchandising.",
+        "domainContext": "-Inventory Control & Stock Accuracy\n-Sales Performance & Trends\n\n-Data Cleaning and Reliability \nReporting & Process Efficiency: Turning raw store numbers into clean, readable dashboards or reports for store managers and executives so they can make faster decisions on restocking, staffing, and merchandising.",
         "whyCompany": "- Note what excites you about Chipmong Retail and how this role fits your goals.",
         "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
       },
