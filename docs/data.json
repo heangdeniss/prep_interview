@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": 1796965573111,
-  "activeCompanyId": "co_iroq2kns3s3",
+  "updatedAt": 1796974491424,
+  "activeCompanyId": "co_6al5ac87rj4",
   "companies": [
     {
       "id": "cmb_data_analyst",
@@ -542,6 +542,65 @@
           "sourceKey": "whyCompany",
           "question": "Why do you want to join Chipmong Retail?",
           "answer": "- Note what excites you about Chipmong Retail and how this role fits your goals.",
+          "mastered": false
+        }
+      ]
+    },
+    {
+      "id": "co_6al5ac87rj4",
+      "company": "Bvm petroleum",
+      "role": "Business performance analyst",
+      "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nand I am a very psoitive person with full responsibity and I would like to apply my skill to help leadership and company to make decision and also help me boost my career in this position",
+      "sections": {
+        "roleOverview": "- Add key responsibilities and deliverables for Business performance analyst.",
+        "domainContext": "- Summarize what Bvm petroleum builds, its customers, and core data/systems.",
+        "whyCompany": "- Note what excites you about Bvm petroleum and how this role fits your goals.",
+        "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
+      },
+      "checklist": [
+        {
+          "id": "chk_3kwihm67rj4",
+          "text": "Tailor self-introduction to Bvm petroleum",
+          "done": false
+        },
+        {
+          "id": "chk_ld1dzai7rj4",
+          "text": "Research recent company news & products",
+          "done": false
+        },
+        {
+          "id": "chk_caj6aag7rj4",
+          "text": "Review Q&A flashcards before the call",
+          "done": false
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "fc_z6m7m8z7rj4",
+          "sourceKey": "intro",
+          "question": "Tell me about yourself.",
+          "answer": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nand I am a very psoitive person with full responsibity and I would like to apply my skill to help leadership and company to make decision and also help me boost my career in this position",
+          "mastered": false
+        },
+        {
+          "id": "fc_kcc7glx7rj4",
+          "sourceKey": "roleOverview",
+          "question": "What are the key responsibilities for Business performance analyst at Bvm petroleum?",
+          "answer": "- Add key responsibilities and deliverables for Business performance analyst.",
+          "mastered": false
+        },
+        {
+          "id": "fc_hxsglcg7rj4",
+          "sourceKey": "domainContext",
+          "question": "What does Bvm petroleum build or track in this domain?",
+          "answer": "- Summarize what Bvm petroleum builds, its customers, and core data/systems.",
+          "mastered": false
+        },
+        {
+          "id": "fc_u3t0sx87rj4",
+          "sourceKey": "whyCompany",
+          "question": "Why do you want to join Bvm petroleum?",
+          "answer": "- Note what excites you about Bvm petroleum and how this role fits your goals.",
           "mastered": false
         }
       ]
