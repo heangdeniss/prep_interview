@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": 1797080300318,
-  "activeCompanyId": "co_n1y8y8emml4",
+  "updatedAt": 1797107750841,
+  "activeCompanyId": "co_iroq2kns3s3",
   "companies": [
     {
       "id": "cmb_data_analyst",
@@ -129,65 +129,6 @@
           "sourceKey": "whyCompany",
           "question": "Why do you want to join Smart?",
           "answer": "- Note what excites you about Smart and how this role fits your goals.",
-          "mastered": false
-        }
-      ]
-    },
-    {
-      "id": "co_n1y8y8emml4",
-      "company": "Chipmong Retail",
-      "role": "Data and Research",
-      "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
-      "sections": {
-        "roleOverview": "- Add key responsibilities and deliverables for Data and Research.",
-        "domainContext": "- Summarize what Chipmong Retail builds, its customers, and core data/systems.",
-        "whyCompany": "- Note what excites you about Chipmong Retail and how this role fits your goals.",
-        "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
-      },
-      "checklist": [
-        {
-          "id": "chk_qws5hcjmml4",
-          "text": "Tailor self-introduction to Chipmong Retail",
-          "done": false
-        },
-        {
-          "id": "chk_606z9efmml4",
-          "text": "Research recent company news & products",
-          "done": false
-        },
-        {
-          "id": "chk_9utgngcmml4",
-          "text": "Review Q&A flashcards before the call",
-          "done": false
-        }
-      ],
-      "flashcards": [
-        {
-          "id": "fc_2k7g2f6mml4",
-          "sourceKey": "intro",
-          "question": "Tell me about yourself.",
-          "answer": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nBesides my internship, I have developed several academic and personal projects. Through these experiences, I have built strong skills in Python, SQL, data processing, Feature Engineering, and AI technologies.\n\nI am interested in joining Chip Mong because I want to apply my technical knowledge to real business problems, particularly in data analysis, business intelligence, and AI solutions. I am eager to learn, contribute to the team, and grow professionally. Thank you.",
-          "mastered": false
-        },
-        {
-          "id": "fc_qwadinnmml4",
-          "sourceKey": "roleOverview",
-          "question": "What are the key responsibilities for Data and Research at Chipmong Retail?",
-          "answer": "- Add key responsibilities and deliverables for Data and Research.",
-          "mastered": false
-        },
-        {
-          "id": "fc_8uzo1dqmml4",
-          "sourceKey": "domainContext",
-          "question": "What does Chipmong Retail build or track in this domain?",
-          "answer": "- Summarize what Chipmong Retail builds, its customers, and core data/systems.",
-          "mastered": false
-        },
-        {
-          "id": "fc_a40a2yemml4",
-          "sourceKey": "whyCompany",
-          "question": "Why do you want to join Chipmong Retail?",
-          "answer": "- Note what excites you about Chipmong Retail and how this role fits your goals.",
           "mastered": false
         }
       ]
@@ -490,11 +431,11 @@
     {
       "id": "co_iroq2kns3s3",
       "company": "Chipmong Retail",
-      "role": "YOung Talent Data Analyst",
+      "role": "Intern Marketing and Business Intelligence",
       "intro": "First, thank you for calling and giving me this opportunity.\n\nSo, my name is HEANG Denis. I'm 22 years old. I am currently a final-year student majoring in Data Science at the Institute of Technology of Cambodia, and I live in Takhmao town.\n\nMy background focuses on Data Analysis, Data Engineering, AI, and Machine Learning.\n\nI also have practical experience as a Data Analyst Intern at the Ministry of Post and Telecommunications, where I was responsible for Student and Teacher survey data under the Community Tech Center (CTC) using Power BI, Power Query, and Python.\n\nand I am a very psoitive person with full responsibity and I would like to apply my skill to help leadership and company to make decision and also help me boost my career in this position",
       "sections": {
-        "roleOverview": "Assist with data accuracy checks and data entry.\n\nPrepare sales and performance reports.\n\nAnalyze sales and inventory data to identify trends and discrepancies.\n\nSupport data reporting and process improvement.\n\nMonitor system issues and support daily operations.",
-        "domainContext": "-Inventory Control & Stock Accuracy\n-Sales Performance & Trends\n\n-Data Cleaning and Reliability \n-Reporting & Dashboard ",
+        "roleOverview": "• Conduct a wide range of market insight studies and surveys on consumer behavior and market movement\n• Gather primary and secondary market data of both internal and external data and contribute to the analyses of the market situation and competitive landscape based on\n• Contribute to the analyses of business performance across different dimensions and monitor the actual results of the execution of plans and strategies in comparison with targeted achievements\n• Collaborate with other stakeholders to work on new projects/initiatives including but not limited to new business development, redevelopment, digitalization, etc.\n• Perform other duties as assigned",
+        "domainContext": "• Develops, manages, and operates modern shopping destinations and retail properties across Cambodia, including Chip Mong 271 Mega Mall, Chip Mong Sen Sok Mall, Chip Mong Noro Mall, Chip Mong 598 Mall, and Chip Mong Bak Touk Center\n• Oversees commercial mall operations across key retail sectors including F&B, entertainment, fashion, tenant leasing, and foot-traffic performance\n• Operates Chip Mong Supermarket, a chain of modern grocery stores offering local and imported food and household goods\n• Operates Chip Mong Express, a network of neighborhood convenience stores focused on daily essentials and fresh products\n• Functions as the retail and commercial property management arm of Chip Mong Group, one of Cambodia’s largest diversified conglomerates",
         "whyCompany": "I’ve spent a lot of time building my foundation in data analytics and problem-solving, and now I want to put those skills to work where they can drive real business growth. Chipmong Retail is expanding fast in modern mall, so joining this team lets me help analyst while pushing myself to the next level in my career and help chipmong retail to make decision.",
         "customNotes": "### Technical Prep\n- [ ] Review role-specific tools and case studies\n\n### Questions to Ask\n- What does success look like in the first 90 days?"
       },
