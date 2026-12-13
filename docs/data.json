@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797107921620,
+  "updatedAt": 1797107990690,
   "activeCompanyId": "co_iroq2kns3s3",
   "companies": [
     {
@@ -439,23 +439,7 @@
         "whyCompany": "I’ve spent a lot of time building my foundation in data analytics and problem-solving, and now I want to put those skills to work where they can drive real business growth. Chipmong Retail is expanding fast in modern mall, so joining this team lets me help analyst while pushing myself to the next level in my career and help chipmong retail to make decision.",
         "customNotes": "### Questions to Ask\n- What does Internal and external Data focus on in ChipMong ? \n- What is the benefits of working there\n- how long will the intern might be ? \n- What do you expect from me after I finished intern\n"
       },
-      "checklist": [
-        {
-          "id": "chk_scbz7lws3s3",
-          "text": "Tailor self-introduction to Chipmong Retail",
-          "done": false
-        },
-        {
-          "id": "chk_9e2jb7es3s3",
-          "text": "Research recent company news & products",
-          "done": false
-        },
-        {
-          "id": "chk_559gnahs3s3",
-          "text": "Review Q&A flashcards before the call",
-          "done": false
-        }
-      ],
+      "checklist": [],
       "flashcards": [
         {
           "id": "fc_z3h5dgas3s3",
